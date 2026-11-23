@@ -2,552 +2,352 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Владимир Журавлёв · zhura.lol</title>
-  <meta name="description" content="Издаю книги, занимаюсь Information Security, делаю левые и около-левые проекты.">
-  <meta property="og:title" content="Владимир Журавлёв · zhura.lol">
-  <meta property="og:description" content="Издаю книги, занимаюсь Information Security, делаю левые и около-левые проекты.">
-  <meta property="og:image" content="https://zhura.lol/about/photo.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EEEAE1">
+  <title>Левые в Сербии · ruleft.rs</title>
+  <meta name="description" content="Левый Клуб Сербии и общественное пространство DC Loža в Белграде.">
+  <meta property="og:title" content="ruleft.rs — Левые в Сербии">
+  <meta property="og:description" content="Левый Клуб Сербии и общественное пространство DC Loža в Белграде.">
+  <meta property="og:image" content="https://ruleft.rs/leftclub/logo.jpg">
+  <meta property="og:url" content="https://ruleft.rs/">
   <meta property="og:type" content="website">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/jpeg" href="/leftclub/logo.jpg">
+  <link rel="apple-touch-icon" href="/leftclub/logo.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #FBF3E9;
-      --surface: #F5E7D3;
-      --border: #E5D2B0;
-      --border-soft: #EFE1C8;
-      --text: #241A10;
-      --text-body: #4A3627;
-      --text-muted: #5C4A38;
-      --text-meta: #7A6650;
-      --text-faint: #B29A78;
-      --serif: 'Source Serif 4', Georgia, serif;
+      /* Left Club */
+      --paper: #EEEAE1;
+      --ink: #141210;
+      --ink-soft: #3A3631;
+      --muted: #6E675D;
+      --red: #C8261B;
+      /* DC Loža */
+      --night: #0B0706;
+      --night-surface: #160E0B;
+      --loza-red: #B3241B;
+      --gold: #E8B84A;
+      --gold-soft: #C99A35;
+      --cream: #F3E6CF;
+      --cream-muted: #A8957A;
+      --gold-line: rgba(232, 184, 74, 0.28);
+
+      --display: 'Unbounded', system-ui, sans-serif;
+      --serif: 'Cormorant Garamond', Georgia, serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
-
-      --orange: #FF9100;
-      --coral: #EA5455;
-      --tangerine: #F07B3F;
-      --gold: #FFD460;
-
-      --orange-ink: #A85B00;
-      --coral-ink: #C23334;
-      --tangerine-ink: #A8481A;
-      --gold-ink: #8A6400;
-
-      --link: var(--coral-ink);
-      --link-hover: #9E2223;
     }
 
     * { box-sizing: border-box; }
-
     html { -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text-body);
-      font-family: var(--serif);
-      font-size: 16px;
-      line-height: 1.55;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--paper);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.28 0 0 0 0 0.25 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse 120% 80% at 50% 0%, #F6F3EC, transparent 70%);
+      color: var(--ink);
+      font-family: var(--mono);
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      justify-content: center;
     }
 
     .wrap {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem 6rem;
-    }
-
-    a { color: var(--link); text-decoration: underline; text-decoration-thickness: 0.5px; text-underline-offset: 3px; transition: color 0.15s, opacity 0.15s; }
-    a:hover { color: var(--link-hover); opacity: 1; }
-
-    h1 {
-      font-size: 28px; font-weight: 500; margin: 0 0 12px; letter-spacing: -0.01em; color: var(--text); line-height: 1.2;
-      position: relative; display: inline-block; padding-bottom: 9px;
-    }
-    h1::after {
-      content: ''; position: absolute; left: 0; bottom: 0; width: 64px; height: 3px; border-radius: 2px;
-      background: linear-gradient(90deg, var(--orange), var(--gold));
-    }
-    h2 { font-size: 12px; font-weight: 500; margin: 0; text-transform: uppercase; letter-spacing: 0.12em; color: var(--section-color, var(--text-meta)); font-family: var(--mono); }
-
-    section:nth-of-type(1) { --section-color: var(--orange-ink); }
-    section:nth-of-type(2) { --section-color: var(--coral-ink); }
-    section:nth-of-type(3) { --section-color: var(--tangerine-ink); }
-    section:nth-of-type(4) { --section-color: var(--gold-ink); }
-    section:nth-of-type(5) { --section-color: var(--orange-ink); }
-
-    header { margin-bottom: 3rem; }
-
-    .id {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-      margin-bottom: 1.5rem;
-    }
-
-    .photo {
-      width: 120px;
-      height: 120px;
-      border-radius: 24px;
-      background: var(--surface);
-      flex-shrink: 0;
-      object-fit: cover;
-      display: block;
-      border: 3px solid transparent;
-      background-image: linear-gradient(var(--bg), var(--bg)), linear-gradient(135deg, var(--orange), var(--coral), var(--gold));
-      background-origin: border-box;
-      background-clip: content-box, border-box;
-    }
-
-    .meta { font-size: 13px; color: var(--text-meta); font-family: var(--mono); margin: 0; }
-
-    .tagline { font-size: 17px; margin: 0; max-width: 32em; color: var(--text-body); }
-
-    section { margin-bottom: 3rem; }
-    section:last-of-type { margin-bottom: 0; }
-
-    .head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 1.25rem;
-      border-bottom: 1px solid color-mix(in srgb, var(--section-color, var(--border)) 45%, var(--border));
-      padding-bottom: 8px;
-    }
-
-    .head .count { font-size: 11px; color: var(--text-faint); font-family: var(--mono); }
-
-    .projects {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 0.5px solid var(--border);
-      border-top: 2.5px solid var(--card-color, var(--border));
-      border-radius: 12px;
-      padding: 1rem 1.125rem;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-      transition: border-color 0.15s, box-shadow 0.2s, transform 0.15s;
-    }
-    .card:nth-child(4n+1) { --card-color: var(--orange); --card-ink: var(--orange-ink); }
-    .card:nth-child(4n+2) { --card-color: var(--coral); --card-ink: var(--coral-ink); }
-    .card:nth-child(4n+3) { --card-color: var(--tangerine); --card-ink: var(--tangerine-ink); }
-    .card:nth-child(4n+4) { --card-color: var(--gold); --card-ink: var(--gold-ink); }
-    .card:hover {
-      border-color: var(--card-color);
-      box-shadow: 0 0 0 1px var(--card-color), 0 10px 22px -10px color-mix(in srgb, var(--card-color) 60%, transparent);
-      transform: translateY(-1px);
-      opacity: 1;
-    }
-
-    .card .tag {
-      font-size: 10px;
-      color: var(--card-ink, var(--text-meta));
-      font-family: var(--mono);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-    .card .tag { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .card .pin { width: 13px; height: 13px; flex-shrink: 0; fill: var(--card-color); }
-    .card.pinned { background: color-mix(in srgb, var(--card-color) 9%, var(--surface)); }
-    /* odd number of cards: last one spans the full row */
-    .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .card .name { font-size: 16px; font-weight: 500; margin-bottom: 4px; color: var(--text); }
-    .card .desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-
-    .now p { margin: 0 0 1rem; font-size: 15px; line-height: 1.65; }
-    .now p:last-child { margin-bottom: 0; }
-
-    .past, .articles { list-style: none; padding: 0; margin: 0; }
-    .past li {
-      display: flex;
-      gap: 1.5rem;
-      padding: 12px 0;
-      border-bottom: 0.5px solid var(--border-soft);
-      font-size: 14px;
-    }
-    .past li:last-child { border-bottom: none; }
-    .past .when {
-      font-family: var(--mono);
-      color: var(--text-meta);
-      font-size: 11px;
-      flex-shrink: 0;
-      width: 90px;
-      padding-top: 3px;
-    }
-
-    .articles li {
-      padding: 14px 0;
-      border-bottom: 0.5px solid var(--border-soft);
-    }
-    .articles li:last-child { border-bottom: none; }
-    .articles .row {
-      display: flex;
-      gap: 1rem;
-      align-items: baseline;
-    }
-    .articles .when {
-      font-family: var(--mono);
-      color: var(--text-meta);
-      font-size: 11px;
-      flex-shrink: 0;
-      width: 90px;
-    }
-    .articles .title {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.35;
-      display: block;
-    }
-    .articles .title:hover { text-decoration: underline; text-decoration-thickness: 0.5px; text-underline-offset: 3px; }
-    .articles .sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 3px;
-      line-height: 1.5;
-    }
-    .articles .src { font-family: var(--mono); font-size: 11px; color: var(--text-meta); }
-
-    .contact {
+      width: 100%;
+      max-width: 460px;
+      padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(2rem, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 8px;
     }
-    .contact a {
+
+    /* ---------- top bar ---------- */
+    .top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      background: var(--surface);
-      border: 0.5px solid var(--border);
-      border-left: 2.5px solid var(--card-color, var(--border));
-      border-radius: 10px;
-      padding: 14px 18px;
-      font-family: var(--mono);
+      animation: rise 0.6s ease-out both;
+    }
+    .mark {
+      font-family: var(--display);
+      font-weight: 800;
       font-size: 14px;
-      color: var(--text);
+      letter-spacing: 0.02em;
+      color: var(--ink);
       text-decoration: none;
-      transition: border-color 0.15s, box-shadow 0.2s;
     }
-    .contact a:nth-child(5n+1) { --card-color: var(--orange); --card-ink: var(--orange-ink); }
-    .contact a:nth-child(5n+2) { --card-color: var(--coral); --card-ink: var(--coral-ink); }
-    .contact a:nth-child(5n+3) { --card-color: var(--tangerine); --card-ink: var(--tangerine-ink); }
-    .contact a:nth-child(5n+4) { --card-color: var(--gold); --card-ink: var(--gold-ink); }
-    .contact a:nth-child(5n+5) { --card-color: var(--orange); --card-ink: var(--orange-ink); }
-    .contact a:hover { border-color: var(--card-color); box-shadow: 0 0 0 1px var(--card-color); opacity: 1; }
-    .contact .icon-label {
-      font-size: 11px;
-      color: var(--card-ink, var(--text-meta));
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      min-width: 80px;
-    }
-    .contact .handle { color: var(--text); }
+    .mark i { font-style: normal; color: var(--red); }
 
     .lang {
-      display: flex;
-      justify-content: flex-end;
-      gap: 2px;
-      margin: -1.5rem 0 1.5rem;
+      display: inline-flex;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--paper);
     }
     .lang button {
       appearance: none;
-      border: 0.5px solid transparent;
-      border-radius: 8px;
+      border: 0;
+      margin: 0;
+      min-width: 48px;
+      min-height: 36px;
+      padding: 0 12px;
       background: transparent;
-      min-width: 44px;
-      min-height: 32px;
-      padding: 0 10px;
-      font: 500 11px/1 var(--mono);
-      letter-spacing: 0.1em;
-      color: var(--text-meta);
+      color: var(--ink);
+      font: 500 12px/1 var(--mono);
+      letter-spacing: 0.08em;
       cursor: pointer;
-      transition: color 0.15s, background 0.15s, border-color 0.15s;
       -webkit-tap-highlight-color: transparent;
     }
-    .lang button:hover { color: var(--text); }
-    .lang button[aria-pressed="true"] {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--orange-ink);
+    .lang button + button { border-left: 2px solid var(--ink); }
+    .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .lang button:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
+
+    /* ---------- hero ---------- */
+    .hero { text-align: center; margin: 2.75rem 0 2.25rem; }
+
+    .kicker {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: rise 0.6s 0.06s ease-out both;
     }
-    .lang button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .kicker i { font-style: normal; color: var(--red); padding: 0 0.4em; }
 
-    @media (max-width: 520px) {
-      .lang { margin: -1rem 0 1rem; }
-      .wrap { padding: 2.5rem 1.125rem 5rem; }
-      header { margin-bottom: 2.25rem; }
-      section { margin-bottom: 2.25rem; }
-      .id { gap: 0.875rem; margin-bottom: 1.125rem; }
-      .photo { width: 84px; height: 84px; border-radius: 18px; }
-      h1 { font-size: 22px; }
-      .meta { font-size: 12px; }
-      .tagline { font-size: 15px; line-height: 1.5; }
-      h2 { font-size: 11px; }
-      .head { margin-bottom: 1rem; padding-bottom: 7px; }
+    h1 {
+      margin: 0.9rem 0 1rem;
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      animation: rise 0.6s 0.12s ease-out both;
+    }
+    h1 .hl {
+      display: inline-block;
+      background: var(--red);
+      color: var(--paper);
+      padding: 0.08em 0.28em 0.12em;
+      margin-top: 0.12em;
+      transform: rotate(-1.5deg);
+    }
 
-      .projects { grid-template-columns: 1fr; gap: 10px; }
-      .card { padding: 0.875rem 1rem; }
-      .card .name { font-size: 15px; }
+    .intro {
+      margin: 0 auto;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 24em;
+      animation: rise 0.6s 0.18s ease-out both;
+    }
 
-      .now p { font-size: 14px; line-height: 1.6; margin-bottom: 0.75rem; }
+    /* ---------- cards ---------- */
+    .cards { display: grid; gap: 22px; }
 
-      .past li { flex-direction: column; gap: 0.25rem; padding: 10px 0; font-size: 13px; }
-      .past .when { width: auto; padding-top: 0; }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 22px;
+      border-radius: 18px;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      animation: rise 0.6s ease-out both;
+    }
+    .card:nth-child(1) { animation-delay: 0.26s; }
+    .card:nth-child(2) { animation-delay: 0.36s; }
 
-      .articles li { padding: 12px 0; }
-      .articles .row { flex-direction: column; gap: 5px; }
-      .articles .when { width: auto; font-size: 11px; }
-      .articles .title { font-size: 14px; }
-      .articles .sub { font-size: 12px; }
+    .card-head { display: flex; align-items: center; gap: 16px; }
+    .card-logo { width: 72px; height: 72px; flex-shrink: 0; display: block; object-fit: cover; }
+    .card-name { margin: 0; }
+    .card-meta { margin: 6px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .card-desc { margin: 0; }
+    .card-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-top: 14px;
+    }
+    .card-cta .arrow { font-size: 18px; transition: transform 0.15s ease; }
+    .card:hover .arrow, .card:focus-visible .arrow { transform: translateX(4px); }
 
-      .contact a { padding: 12px 14px; font-size: 13px; }
-      .contact .icon-label { min-width: 70px; font-size: 10px; }
+    /* Left Club card — paper, ink, red */
+    .card.lc {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+    .card.lc:hover, .card.lc:focus-visible { background: #F7F4EE; box-shadow: 6px 6px 0 var(--red); }
+    .card.lc:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+    .card.lc:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
+    .lc .card-logo { border-radius: 16px; border: 2px solid var(--ink); transform: rotate(-3deg); box-shadow: 3px 3px 0 var(--ink); }
+    .lc .card-name { font-family: var(--display); font-size: 19px; font-weight: 800; line-height: 1.1; text-transform: uppercase; }
+    .lc .card-meta { color: var(--muted); }
+    .lc .card-meta i { font-style: normal; color: var(--red); padding: 0 0.3em; }
+    .lc .card-desc { font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
+    .lc .card-cta { border-top: 2px dashed rgba(20, 18, 16, 0.25); }
+    .lc .card-cta .arrow { color: var(--red); }
+
+    /* DC Loža card — night, red glow, gold */
+    .card.dl {
+      background:
+        radial-gradient(ellipse 90% 70% at 50% 0%, rgba(179, 36, 27, 0.32), transparent 70%),
+        var(--night);
+      color: var(--cream);
+      border: 1px solid var(--gold-line);
+      box-shadow: 0 18px 50px rgba(11, 7, 6, 0.28);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.2s ease;
+    }
+    .card.dl:hover, .card.dl:focus-visible { border-color: var(--gold); box-shadow: 0 18px 50px rgba(179, 36, 27, 0.35); }
+    .card.dl:active { transform: scale(0.985); }
+    .card.dl:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+    .dl .card-logo { border-radius: 50%; border: 1px solid var(--gold-line); box-shadow: 0 0 0 4px var(--night), 0 0 0 5px var(--gold-line); }
+    .dl .card-name { font-family: var(--serif); font-size: 34px; font-weight: 600; line-height: 1; letter-spacing: 0.02em; color: var(--gold); }
+    .dl .card-meta { color: var(--cream-muted); }
+    .dl .card-meta b { color: var(--gold-soft); font-weight: 500; }
+    .dl .card-desc { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.4; }
+    .dl .card-cta { border-top: 1px solid var(--gold-line); color: var(--cream); }
+    .dl .card-cta .arrow { color: var(--gold-soft); }
+
+    /* ---------- footer ---------- */
+    .foot {
+      margin: 2.5rem 0 0;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: rise 0.6s 0.46s ease-out both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    @media (min-width: 760px) {
+      .wrap { max-width: 860px; padding-left: 1.5rem; padding-right: 1.5rem; padding-top: 2rem; }
+      .hero { margin: 4.5rem 0 3.25rem; }
+      h1 { font-size: 46px; }
+      .intro { font-size: 15px; }
+      .cards { grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+      .card { padding: 26px; }
+      .card-desc { flex: 1; }
+      .card-logo { width: 84px; height: 84px; }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-
-    <div class="lang" role="group" aria-label="Язык / Language / Jezik">
-      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="sr" aria-pressed="false">SRB</button>
-    </div>
-
-    <header>
-      <div class="id">
-        <img class="photo" src="/about/photo.jpg" alt="Владимир Журавлёв" data-i18n-alt="name" loading="eager">
-        <div style="flex:1; min-width:0;">
-          <h1 data-i18n="name">Владимир Журавлёв</h1>
-          <p class="meta" data-i18n="meta">aka Жура / Zhura · Белград</p>
-        </div>
+    <header class="top">
+      <a class="mark" href="/">ruleft<i>.</i>rs</a>
+      <div class="lang" role="group" aria-label="Язык / Language / Jezik">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="sr" aria-pressed="false">SRB</button>
       </div>
-      <p class="tagline" data-i18n="tagline">Издаю книги, занимаюсь Information Security, делаю левые и около-левые проекты.</p>
     </header>
 
-    <section>
-      <div class="head">
-        <h2 data-i18n="h_projects">Проекты</h2>
-
-      </div>
-      <div class="projects">
-
-        <a class="card pinned" href="/dcloza/">
-          <div class="tag"><span data-i18n="loza_tag">соц. центр · с 2026</span><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3l6 6-3 1-4 4 1 4-2 2-4-4-5 5-1-1 5-5-4-4 2-2 4 1 4-4z"/></svg></div>
-          <div class="name">DC Loža</div>
-          <div class="desc" data-i18n="loza_desc">Социальный центр русскоязычных эмигрантов.</div>
-        </a>
-
-        <a class="card pinned" href="/leftclub/">
-          <div class="tag"><span data-i18n="club_tag">сообщество · с 2024</span><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3l6 6-3 1-4 4 1 4-2 2-4-4-5 5-1-1 5-5-4-4 2-2 4 1 4-4z"/></svg></div>
-          <div class="name" data-i18n="club_name">Левый Клуб Сербии</div>
-          <div class="desc" data-i18n="club_desc">Эмигрантское левое сообщество в Белграде и Нови-Саде.</div>
-        </a>
-
-        <a class="card" href="/lenin/">
-          <div class="tag" data-i18n="lenin_tag">веб · 2024</div>
-          <div class="name" data-i18n="lenin_name">Случайный Ленин</div>
-          <div class="desc" data-i18n="lenin_desc">Случайная цитата или статья В.И. Ленина.</div>
-        </a>
-
-        <a class="card" href="/leftmap/">
-          <div class="tag" data-i18n="map_tag">карта · 2024</div>
-          <div class="name" data-i18n="map_name">Карта левых сообществ</div>
-          <div class="desc" data-i18n="map_desc">Эмигрантские левые сообщества по городам и странам.</div>
-        </a>
-
-        <a class="card" href="https://directiolibera.com">
-          <div class="tag" data-i18n="dl_tag">издательство · с 2021</div>
-          <div class="name">directio libera</div>
-          <div class="desc" data-i18n="dl_desc">Сооснователь, редактор, составитель.</div>
-        </a>
-
-      </div>
+    <section class="hero">
+      <p class="kicker"><span data-i18n="city1">Белград</span><i>/</i><span data-i18n="city2">Нови-Сад</span></p>
+      <h1><span data-i18n="h1a">Левые</span><br><span class="hl" data-i18n="h1b">в Сербии</span></h1>
+      <p class="intro" data-i18n="intro">Сообщество русскоязычных левых и наше общественное пространство в&nbsp;Белграде.</p>
     </section>
 
-    <section>
-      <div class="head">
-        <h2 data-i18n="h_now">Сейчас</h2>
-        <span class="count">2026</span>
-      </div>
-      <div class="now">
-        <p data-i18n="now1">Занимаюсь <a href="/leftclub/">Сербским Левым Клубом</a> — эмигрантским левым сообществом.</p>
-        <p data-i18n="now2">Пишу в канал <a href="https://t.me/ru_sjw">Русский SJW</a>.</p>
-      </div>
-    </section>
-
-    <section>
-      <div class="head">
-        <h2 data-i18n="h_past">Раньше</h2>
-      </div>
-      <ul class="past">
-        <li>
-          <span class="when">2020 – 2021</span>
-          <span data-i18n="past1"><a href="https://napilnik.store">Издательский кооператив «Напильник»</a> — сооснователь.</span>
-        </li>
-        <li>
-          <span class="when">2022 – 2023</span>
-          <span data-i18n="past2">Подкаст <a href="https://moloko.plus/podcast">«Руки за голову»</a> — project manager.</span>
-        </li>
-        <li>
-          <span class="when">2022 – 2026</span>
-          <span data-i18n="past3"><a href="https://moloko.plus">moloko plus</a> — Python-бот для заказов, логистика, иногда тексты для альманахов.</span>
-        </li>
-      </ul>
-    </section>
-
-    <section>
-      <div class="head">
-        <h2 data-i18n="h_articles">Статьи</h2>
-        <span class="count">03</span>
-      </div>
-      <ul class="articles">
-        <li>
-          <div class="row">
-            <span class="when">06 · 2023</span>
-            <div style="flex:1;">
-              <a class="title" href="https://novayagazeta.eu/articles/2023/06/11/ubegi-ot-eshnika-ili-sam-im-stan">Убеги от эшника. Или сам им стань</a>
-              <div class="sub" data-i18n="art1">Пять российских newsgames — от шуточных до ужасающих. <span class="src">Новая газета Европа</span></div>
-            </div>
+    <nav class="cards" aria-label="Проекты" data-i18n-aria="projects">
+      <a class="card lc" href="/leftclub/">
+        <div class="card-head">
+          <img class="card-logo" src="/leftclub/logo.jpg" width="320" height="320" alt="">
+          <div>
+            <h2 class="card-name" data-i18n="lcName">Левый Клуб Сербии</h2>
+            <p class="card-meta"><span data-i18n="city1">Белград</span><i>/</i><span data-i18n="city2">Нови-Сад</span></p>
           </div>
-        </li>
-        <li>
-          <div class="row">
-            <span class="when">05 · 2023</span>
-            <div style="flex:1;">
-              <a class="title" href="https://novayagazeta.eu/articles/2023/05/28/pikselnoe-soprotivlenie">Пиксельное сопротивление</a>
-              <div class="sub" data-i18n="art2">Топ-5 видеоигр о борьбе с диктаторами. <span class="src">Новая газета Европа</span></div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <div class="row">
-            <span class="when">2022</span>
-            <div style="flex:1;">
-              <a class="title" href="https://vatnikstan.ru/history/tanki-v-stolicze/">Танки в столице</a>
-              <div class="sub" data-i18n="art3">События октября 1993 года. <span class="src">Vatnikstan</span></div>
-            </div>
-          </div>
-        </li>
-      </ul>
-    </section>
+        </div>
+        <p class="card-desc" data-i18n="lcDesc">Сообщество русскоязычных левых в Сербии. Регулярные встречи, дискуссии, взаимопомощь.</p>
+        <span class="card-cta"><span data-i18n="lcCta">Сообщество</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
 
-    <section>
-      <div class="head">
-        <h2 data-i18n="h_contact">Связь</h2>
-      </div>
-      <div class="contact">
-        <a href="https://t.me/zhuralol">
-          <span class="icon-label">telegram</span>
-          <span class="handle">@zhuralol</span>
-        </a>
-        <a href="mailto:zhura@zhura.lol">
-          <span class="icon-label">email</span>
-          <span class="handle">zhura@zhura.lol</span>
-        </a>
-        <a href="https://github.com/zhuralol">
-          <span class="icon-label">github</span>
-          <span class="handle">zhuralol</span>
-        </a>
-        <a href="https://twitter.com/zhuralol">
-          <span class="icon-label">twitter</span>
-          <span class="handle">@zhuralol</span>
-        </a>
-        <a href="https://instagram.com/zhuralol">
-          <span class="icon-label">instagram</span>
-          <span class="handle">@zhuralol</span>
-        </a>
-      </div>
-    </section>
+      <a class="card dl" href="/dcloza/">
+        <div class="card-head">
+          <img class="card-logo" src="/dcloza/logo.jpg" width="320" height="320" alt="">
+          <div>
+            <h2 class="card-name">DC Loža</h2>
+            <p class="card-meta"><b data-i18n="days">Ср–Вс</b> · 19:00 – 00:00</p>
+          </div>
+        </div>
+        <p class="card-desc" data-i18n="dlDesc">Независимое пространство и общественный бар: искусство, кино и коллективное действие.</p>
+        <span class="card-cta"><span data-i18n="dlCta">Пространство</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    </nav>
 
+    <p class="foot">ruleft.rs</p>
   </main>
 
   <script>
     (function () {
-      var NG = { ru: 'Новая газета Европа', en: 'Novaya Gazeta Europe', sr: 'Novaja gazeta Evropa' };
       var T = {
         ru: {
-          title: 'Владимир Журавлёв · zhura.lol',
-          name: 'Владимир Журавлёв',
-          meta: 'aka Жура / Zhura · Белград',
-          tagline: 'Издаю книги, занимаюсь Information Security, делаю левые и около-левые проекты.',
-          h_projects: 'Проекты', h_now: 'Сейчас', h_past: 'Раньше', h_articles: 'Статьи', h_contact: 'Связь',
-          lenin_tag: 'веб · 2024', lenin_name: 'Случайный Ленин', lenin_desc: 'Случайная цитата или статья В.И. Ленина.',
-          map_tag: 'карта · 2024', map_name: 'Карта левых сообществ', map_desc: 'Эмигрантские левые сообщества по городам и странам.',
-          dl_tag: 'издательство · с 2021', dl_desc: 'Сооснователь, редактор, составитель.',
-          loza_tag: 'соц. центр · с 2026', loza_desc: 'Социальный центр русскоязычных эмигрантов.',
-          club_tag: 'сообщество · с 2024', club_name: 'Левый Клуб Сербии', club_desc: 'Эмигрантское левое сообщество в Белграде и Нови-Саде.',
-          now1: 'Занимаюсь <a href="/leftclub/">Сербским Левым Клубом</a> — эмигрантским левым сообществом.',
-          now2: 'Пишу в канал <a href="https://t.me/ru_sjw">Русский SJW</a>.',
-          past1: '<a href="https://napilnik.store">Издательский кооператив «Напильник»</a> — сооснователь.',
-          past2: 'Подкаст <a href="https://moloko.plus/podcast">«Руки за голову»</a> — project manager.',
-          past3: '<a href="https://moloko.plus">moloko plus</a> — Python-бот для заказов, логистика, иногда тексты для альманахов.',
-          art1: 'Пять российских newsgames — от шуточных до ужасающих.',
-          art2: 'Топ-5 видеоигр о борьбе с диктаторами.',
-          art3: 'События октября 1993 года.'
+          title: 'Левые в Сербии · ruleft.rs',
+          city1: 'Белград', city2: 'Нови-Сад',
+          h1a: 'Левые', h1b: 'в Сербии',
+          intro: 'Сообщество русскоязычных левых и наше общественное пространство в Белграде.',
+          projects: 'Проекты',
+          lcName: 'Левый Клуб Сербии',
+          lcDesc: 'Сообщество русскоязычных левых в Сербии. Регулярные встречи, дискуссии, взаимопомощь.',
+          lcCta: 'Сообщество',
+          days: 'Ср–Вс',
+          dlDesc: 'Независимое пространство и общественный бар: искусство, кино и коллективное действие.',
+          dlCta: 'Пространство'
         },
         en: {
-          title: 'Vladimir Zhuravlev · zhura.lol',
-          name: 'Vladimir Zhuravlev',
-          meta: 'aka Zhura · Belgrade',
-          tagline: 'I publish books, work in information security, and make leftist and left-adjacent projects.',
-          h_projects: 'Projects', h_now: 'Now', h_past: 'Previously', h_articles: 'Articles', h_contact: 'Contact',
-          lenin_tag: 'web · 2024', lenin_name: 'Random Lenin', lenin_desc: 'A random quote or article by V.I. Lenin.',
-          map_tag: 'map · 2024', map_name: 'Map of Left Communities', map_desc: 'Émigré left communities by city and country.',
-          dl_tag: 'publisher · since 2021', dl_desc: 'Co-founder, editor, compiler.',
-          loza_tag: 'social center · since 2026', loza_desc: 'A social center for Russian-speaking émigrés.',
-          club_tag: 'community · since 2024', club_name: 'Left Club of Serbia', club_desc: 'An émigré left community in Belgrade and Novi Sad.',
-          now1: 'I work on the <a href="/leftclub/">Left Club of Serbia</a>, an émigré left community.',
-          now2: 'I write for the <a href="https://t.me/ru_sjw">Русский SJW</a> channel.',
-          past1: '<a href="https://napilnik.store">Napilnik publishing cooperative</a> — co-founder.',
-          past2: '<a href="https://moloko.plus/podcast">“Ruki za golovu”</a> podcast — project manager.',
-          past3: '<a href="https://moloko.plus">moloko plus</a> — Python ordering bot, logistics, occasional texts for the almanacs.',
-          art1: 'Five Russian newsgames, from jokey to horrifying.',
-          art2: 'Top 5 video games about fighting dictators.',
-          art3: 'The events of October 1993.'
+          title: 'The Left in Serbia · ruleft.rs',
+          city1: 'Belgrade', city2: 'Novi Sad',
+          h1a: 'The Left', h1b: 'in Serbia',
+          intro: 'A community of Russian-speaking leftists and our community space in Belgrade.',
+          projects: 'Projects',
+          lcName: 'Left Club of Serbia',
+          lcDesc: 'A community of Russian-speaking leftists in Serbia. Regular meetups, discussions, mutual aid.',
+          lcCta: 'Community',
+          days: 'Wed–Sun',
+          dlDesc: 'Independent space and community bar bringing together art, film, and collective action.',
+          dlCta: 'Space'
         },
         sr: {
-          title: 'Vladimir Žuravljov · zhura.lol',
-          name: 'Vladimir Žuravljov',
-          meta: 'aka Žura / Zhura · Beograd',
-          tagline: 'Izdajem knjige, bavim se informacionom bezbednošću, pravim leve i levo orijentisane projekte.',
-          h_projects: 'Projekti', h_now: 'Sada', h_past: 'Ranije', h_articles: 'Članci', h_contact: 'Kontakt',
-          lenin_tag: 'veb · 2024', lenin_name: 'Nasumični Lenjin', lenin_desc: 'Nasumični citat ili članak V. I. Lenjina.',
-          map_tag: 'mapa · 2024', map_name: 'Mapa levih zajednica', map_desc: 'Emigrantske leve zajednice po gradovima i zemljama.',
-          dl_tag: 'izdavač · od 2021', dl_desc: 'Suosnivač, urednik, priređivač.',
-          loza_tag: 'društveni centar · od 2026', loza_desc: 'Društveni centar rusofonih emigranata.',
-          club_tag: 'zajednica · od 2024', club_name: 'Levi Klub Srbije', club_desc: 'Emigrantska leva zajednica u Beogradu i Novom Sadu.',
-          now1: 'Bavim se <a href="/leftclub/">Levim Klubom Srbije</a> — emigrantskom levom zajednicom.',
-          now2: 'Pišem za kanal <a href="https://t.me/ru_sjw">Русский SJW</a>.',
-          past1: '<a href="https://napilnik.store">Izdavačka zadruga „Napiljnik“</a> — suosnivač.',
-          past2: 'Podkast <a href="https://moloko.plus/podcast">„Ruki za golovu“</a> — projekt menadžer.',
-          past3: '<a href="https://moloko.plus">moloko plus</a> — Python bot za porudžbine, logistika, povremeno tekstovi za almanahe.',
-          art1: 'Pet ruskih newsgames igara — od šaljivih do zastrašujućih.',
-          art2: 'Top 5 video igara o borbi protiv diktatora.',
-          art3: 'Događaji iz oktobra 1993.'
+          title: 'Levica u Srbiji · ruleft.rs',
+          city1: 'Beograd', city2: 'Novi Sad',
+          h1a: 'Levica', h1b: 'u Srbiji',
+          intro: 'Zajednica rusofonih levičara i naš društveni prostor u Beogradu.',
+          projects: 'Projekti',
+          lcName: 'Levi Klub Srbije',
+          lcDesc: 'Zajednica rusofonih levičara u Srbiji. Redovni susreti, diskusije, uzajamna pomoć.',
+          lcCta: 'Zajednica',
+          days: 'Sre–Ned',
+          dlDesc: 'Nezavisni prostor i društveni bar koji spaja umetnost, film i kolektivnu akciju.',
+          dlCta: 'Prostor'
         }
       };
-
-      // Article descriptions keep their source label after the text.
-      var SRC = { art1: NG, art2: NG, art3: { ru: 'Vatnikstan', en: 'Vatnikstan', sr: 'Vatnikstan' } };
 
       function setLang(lang) {
         var t = T[lang];
@@ -555,25 +355,25 @@
         document.documentElement.lang = lang;
         document.title = t.title;
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
-          var key = el.getAttribute('data-i18n');
-          var html = t[key];
-          if (SRC[key]) html += ' <span class="src">' + SRC[key][lang] + '</span>';
-          el.innerHTML = html;
+          el.textContent = t[el.getAttribute('data-i18n')];
         });
-        document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
-          el.alt = t[el.getAttribute('data-i18n-alt')];
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+          el.setAttribute('aria-label', t[el.getAttribute('data-i18n-aria')]);
         });
         document.querySelectorAll('.lang button').forEach(function (b) {
           b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
         });
-        try { localStorage.setItem('zhura-lang', lang); } catch (e) {}
+        // Carry the choice to the Left Club page via its ?lang= param.
+        var lc = document.querySelector('.card.lc');
+        if (lc) lc.href = lang === 'ru' ? '/leftclub/' : '/leftclub/?lang=' + lang;
+        try { localStorage.setItem('ruleft-lang', lang); } catch (e) {}
       }
 
-      // Priority: ?lang= in the URL, then the saved choice, then the browser language. Default is Russian.
+      // Same priority as the Left Club page: ?lang=, saved choice, browser language, else Russian.
       var initial = 'ru';
       try {
         var q = new URLSearchParams(location.search).get('lang');
-        var saved = localStorage.getItem('zhura-lang');
+        var saved = localStorage.getItem('ruleft-lang');
         var nav = (navigator.language || '').slice(0, 2).toLowerCase();
         if (q === 'srb') q = 'sr';
         if (T[q]) initial = q;
@@ -588,6 +388,5 @@
       });
     })();
   </script>
-
 </body>
 </html>
