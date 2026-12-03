@@ -168,6 +168,7 @@
     }
     .card:nth-child(1) { animation-delay: 0.26s; }
     .card:nth-child(2) { animation-delay: 0.36s; }
+    .card:nth-child(3) { animation-delay: 0.46s; }
 
     .card-head { display: flex; align-items: center; gap: 16px; }
     .card-logo { width: 72px; height: 72px; flex-shrink: 0; display: block; object-fit: cover; }
@@ -228,6 +229,24 @@
     .dl .card-cta { border-top: 1px solid var(--gold-line); color: var(--cream); }
     .dl .card-cta .arrow { color: var(--gold-soft); }
 
+    /* Food Bank card — red block, paper text */
+    .card.fb {
+      background: var(--red);
+      color: var(--paper);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+    .card.fb:hover, .card.fb:focus-visible { background: #B42117; }
+    .card.fb:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+    .card.fb:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+    .fb .card-logo { border-radius: 16px; border: 2px solid var(--ink); transform: rotate(3deg); box-shadow: 3px 3px 0 var(--ink); }
+    .fb .card-name { font-family: var(--display); font-size: 19px; font-weight: 800; line-height: 1.1; text-transform: uppercase; }
+    .fb .card-meta { color: rgba(238, 234, 225, 0.8); }
+    .fb .card-meta b { color: var(--paper); font-weight: 500; }
+    .fb .card-desc { font-size: 13px; line-height: 1.6; }
+    .fb .card-cta { border-top: 2px dashed rgba(238, 234, 225, 0.4); }
+
     /* ---------- footer ---------- */
     .foot {
       margin: 2.5rem 0 0;
@@ -257,6 +276,7 @@
       .card { padding: 26px; }
       .card-desc { flex: 1; }
       .card-logo { width: 84px; height: 84px; }
+      .card.fb { grid-column: 1 / -1; }
     }
   </style>
 </head>
@@ -301,6 +321,18 @@
         <p class="card-desc" data-i18n="dlDesc">Независимое пространство и общественный бар: искусство, кино и коллективное действие.</p>
         <span class="card-cta"><span data-i18n="dlCta">Пространство</span><span class="arrow" aria-hidden="true">→</span></span>
       </a>
+
+      <a class="card fb" href="/foodbank/">
+        <div class="card-head">
+          <img class="card-logo" src="/leftclub/logo.jpg" width="320" height="320" alt="">
+          <div>
+            <h2 class="card-name" data-i18n="fbName">Фудбанк Левого Клуба</h2>
+            <p class="card-meta"><b data-i18n="fbDay">Пн</b> · 17:00 – 23:00 · DC Loža</p>
+          </div>
+        </div>
+        <p class="card-desc" data-i18n="fbDesc">Еда и предметы первой необходимости, горячий чай-кофе и человеческий разговор. Можно прийти за помощью или принести пожертвования.</p>
+        <span class="card-cta"><span data-i18n="fbCta">Взаимопомощь</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
     </nav>
 
     <p class="foot">ruleft.rs</p>
@@ -320,7 +352,11 @@
           lcCta: 'Сообщество',
           days: 'Ср–Вс',
           dlDesc: 'Независимое пространство и общественный бар: искусство, кино и коллективное действие.',
-          dlCta: 'Пространство'
+          dlCta: 'Пространство',
+          fbName: 'Фудбанк Левого Клуба',
+          fbDay: 'Пн',
+          fbDesc: 'Еда и предметы первой необходимости, горячий чай-кофе и человеческий разговор. Можно прийти за помощью или принести пожертвования.',
+          fbCta: 'Взаимопомощь'
         },
         en: {
           title: 'The Left in Serbia · ruleft.rs',
@@ -333,7 +369,11 @@
           lcCta: 'Community',
           days: 'Wed–Sun',
           dlDesc: 'Independent space and community bar bringing together art, film, and collective action.',
-          dlCta: 'Space'
+          dlCta: 'Space',
+          fbName: 'Left Club Food Bank',
+          fbDay: 'Mon',
+          fbDesc: 'Food and basic necessities, hot tea or coffee, and a real human conversation. Come by for help or bring a donation.',
+          fbCta: 'Mutual aid'
         },
         sr: {
           title: 'Levica u Srbiji · ruleft.rs',
@@ -346,7 +386,11 @@
           lcCta: 'Zajednica',
           days: 'Sre–Ned',
           dlDesc: 'Nezavisni prostor i društveni bar koji spaja umetnost, film i kolektivnu akciju.',
-          dlCta: 'Prostor'
+          dlCta: 'Prostor',
+          fbName: 'Banka hrane Levog Kluba',
+          fbDay: 'Pon',
+          fbDesc: 'Hrana i osnovne potrepštine, topli čaj ili kafa i ljudski razgovor. Dođite po pomoć ili donesite donaciju.',
+          fbCta: 'Uzajamna pomoć'
         }
       };
 
@@ -367,6 +411,8 @@
         // Carry the choice to the Left Club page via its ?lang= param.
         var lc = document.querySelector('.card.lc');
         if (lc) lc.href = lang === 'ru' ? '/leftclub/' : '/leftclub/?lang=' + lang;
+        var fb = document.querySelector('.card.fb');
+        if (fb) fb.href = lang === 'ru' ? '/foodbank/' : '/foodbank/?lang=' + lang;
         try { localStorage.setItem('ruleft-lang', lang); } catch (e) {}
       }
 
